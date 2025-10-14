@@ -96,8 +96,6 @@ Sobre a ByeCupim
 
 Há mais de 20 anos a ByeCupim desenvolve tecnologias e soluções inteligentes e eficazes no combate a cupins subterrâneos (de solo) ou "cupins de concreto".
 
-Única empresa no Brasil com sistema instalado e atua há mais de 15 anos.
-
 Contato
 
 •
@@ -124,4 +122,3 @@ contato@byecupim.com.br
 Copyright © 2025 ByeCupim
 
 Powered by ByeCupim
-

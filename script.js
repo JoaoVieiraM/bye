@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
     initAnimations();
     initWhatsAppIntegration();
-    
+    initTestimonialsCarousel();
+
     console.log('ByeCupim website loaded successfully!');
 });
 
@@ -481,4 +482,99 @@ if ('serviceWorker' in navigator) {
         //         console.log('SW registration failed: ', registrationError);
         //     });
     });
+}
+
+// ===== TESTIMONIALS CAROUSEL =====
+
+let currentTestimonialIndex = 0;
+let testimonialCards = [];
+let autoPlayInterval;
+
+// Initialize Testimonials Carousel
+function initTestimonialsCarousel() {
+    const wrapper = document.getElementById('testimonialsWrapper');
+    const indicatorsContainer = document.getElementById('carouselIndicators');
+
+    if (!wrapper || !indicatorsContainer) return;
+
+    testimonialCards = wrapper.querySelectorAll('.testimonial-card');
+
+    // Create indicators
+    testimonialCards.forEach((_, index) => {
+        const indicator = document.createElement('button');
+        indicator.className = 'carousel-indicator';
+        indicator.onclick = () => goToTestimonial(index);
+        indicatorsContainer.appendChild(indicator);
+    });
+
+    // Show first slide
+    updateCarousel();
+
+    // Start autoplay
+    startAutoPlay();
+
+    // Pause on hover
+    const carouselContainer = wrapper.parentElement;
+    if (carouselContainer) {
+        carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+        carouselContainer.addEventListener('mouseleave', startAutoPlay);
+    }
+}
+
+// Move carousel
+function moveCarousel(direction) {
+    currentTestimonialIndex += direction;
+
+    if (currentTestimonialIndex < 0) {
+        currentTestimonialIndex = testimonialCards.length - 1;
+    } else if (currentTestimonialIndex >= testimonialCards.length) {
+        currentTestimonialIndex = 0;
+    }
+
+    updateCarousel();
+    resetAutoPlay();
+}
+
+// Go to specific testimonial
+function goToTestimonial(index) {
+    currentTestimonialIndex = index;
+    updateCarousel();
+    resetAutoPlay();
+}
+
+// Update carousel position and indicators
+function updateCarousel() {
+    const wrapper = document.getElementById('testimonialsWrapper');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+
+    if (!wrapper) return;
+
+    // Move carousel
+    const offset = -currentTestimonialIndex * 100;
+    wrapper.style.transform = `translateX(${offset}%)`;
+
+    // Update indicators
+    indicators.forEach((indicator, index) => {
+        if (index === currentTestimonialIndex) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+}
+
+// Auto-play functionality
+function startAutoPlay() {
+    autoPlayInterval = setInterval(() => {
+        moveCarousel(1);
+    }, 5000); // Change slide every 5 seconds
+}
+
+function stopAutoPlay() {
+    clearInterval(autoPlayInterval);
+}
+
+function resetAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
 }
