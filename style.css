@@ -1069,6 +1069,12 @@ section {
     margin-bottom: 3rem;
 }
 
+.footer-logo {
+    height: 80px;
+    width: auto;
+    margin-bottom: 1rem;
+}
+
 .footer-section h3,
 .footer-section h4 {
     margin-bottom: 1.5rem;
