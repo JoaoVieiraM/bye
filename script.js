@@ -549,9 +549,16 @@ function updateCarousel() {
 
     if (!wrapper) return;
 
-    // Move carousel
-    const offset = -currentTestimonialIndex * 100;
-    wrapper.style.transform = `translateX(${offset}%)`;
+    // Get the first card to calculate dimensions
+    const firstCard = wrapper.querySelector('.testimonial-card');
+    if (!firstCard) return;
+
+    // Calculate the offset including the gap (2rem = 32px)
+    const cardWidth = firstCard.offsetWidth;
+    const gapSize = 32; // 2rem in pixels (assuming 1rem = 16px)
+    const totalOffset = (cardWidth + gapSize) * currentTestimonialIndex;
+
+    wrapper.style.transform = `translateX(-${totalOffset}px)`;
 
     // Update indicators
     indicators.forEach((indicator, index) => {
