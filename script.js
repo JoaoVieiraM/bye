@@ -7,9 +7,31 @@ document.addEventListener('DOMContentLoaded', function() {
     initAnimations();
     initWhatsAppIntegration();
     initTestimonialsCarousel();
+    initHeaderScroll();
 
     console.log('ByeCupim website loaded successfully!');
 });
+
+// Header Scroll - Hide header when scrolling down
+function initHeaderScroll() {
+    const header = document.querySelector('.header');
+    let lastScrollTop = 0;
+    const scrollThreshold = 50; // Pixels to scroll before hiding header
+
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (scrollTop > scrollThreshold) {
+            // User has scrolled down more than threshold
+            header.classList.add('scrolled');
+        } else {
+            // User is at the top of the page
+            header.classList.remove('scrolled');
+        }
+
+        lastScrollTop = scrollTop;
+    });
+}
 
 // Mobile Menu Toggle
 function initMobileMenu() {

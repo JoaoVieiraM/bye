@@ -83,6 +83,13 @@ body {
     right: 0;
     z-index: 1000;
     border-bottom: 1px solid rgba(13, 59, 46, 0.05);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.header.scrolled {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
 }
 
 .navbar {
@@ -95,10 +102,14 @@ body {
     align-items: center;
 }
 
+/* No arquivo style.css (por volta da linha 101) */
 .nav-brand {
     display: flex;
     align-items: center;
+    position: relative; /* Adicione esta linha */
+    z-index: 10;        /* Adicione para garantir que o logo fique na frente */
 }
+
 
 .logo-image {
     height: 130px;
@@ -183,16 +194,21 @@ body {
 }
 
 /* Hero Section */
+/* Linha 178 (aproximadamente) */
+/* No seu arquivo style.css (por volta da linha 178) */
 .hero {
     position: relative;
     color: var(--white);
-    padding: calc(90px + 5rem) 0 2rem;
+    padding: calc(90px + 5rem) 0 0; /* Mantenha o padding-bottom como 0 */
+    margin-bottom: 0;               /* Adicione esta linha */
     min-height: 95vh;
     display: flex;
     align-items: center;
     overflow: hidden;
     background: var(--primary-green);
 }
+
+
 
 .hero-background {
     position: absolute;
@@ -1187,6 +1203,10 @@ section {
         display: flex;
     }
 
+    .navbar {
+        padding: 0.5rem 0;
+    }
+
     .nav-menu {
         display: none;
         position: absolute;
@@ -1215,7 +1235,7 @@ section {
     }
 
     .logo-image {
-        height: 120px;
+        height: 70px;
     }
 
     section {
@@ -1540,6 +1560,7 @@ section {
 /* Remove o padding superior */
 .pt-0 {
     padding-top: 0 !important;
+    margin-top: 0 !important;
 }
 
 /* Remove o padding inferior */
