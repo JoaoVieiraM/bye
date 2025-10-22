@@ -525,6 +525,29 @@ section {
     font-weight: bold;
 }
 
+/* Termite CTA */
+.termite-cta {
+    text-align: center;
+    margin: 4rem auto;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--primary-green-light) 0%, var(--primary-green) 100%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.termite-cta-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+}
+
+.termite-cta .btn {
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+}
+
 /* Section Divider */
 .section-divider {
     text-align: center;
@@ -1025,6 +1048,22 @@ section {
     color: var(--primary-green);
 }
 
+.btn-phone {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 0.65rem 1.5rem;
+    border-radius: 2rem;
+    margin-top: 0.75rem;
+    border: 1px solid var(--primary-green);
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-phone:hover {
+    background: transparent;
+    color: var(--primary-green);
+}
+
 .contact-form {
     background: var(--light-gray);
     padding: 3rem 2.5rem;
@@ -1326,6 +1365,20 @@ section {
         padding: 2rem 1.5rem;
     }
 
+    .termite-cta {
+        margin: 3rem auto;
+        padding: 2rem 1.5rem;
+    }
+
+    .termite-cta-text {
+        font-size: 1.25rem;
+    }
+
+    .termite-cta .btn {
+        font-size: 1rem;
+        padding: 0.875rem 2rem;
+    }
+
     .services-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -1453,6 +1506,20 @@ section {
 
     .termite-card h3 {
         font-size: 1.25rem;
+    }
+
+    .termite-cta {
+        margin: 2rem auto;
+        padding: 1.5rem 1rem;
+    }
+
+    .termite-cta-text {
+        font-size: 1.1rem;
+    }
+
+    .termite-cta .btn {
+        font-size: 0.95rem;
+        padding: 0.75rem 1.5rem;
     }
 
     .termite-icon {
