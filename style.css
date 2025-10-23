@@ -193,22 +193,18 @@ body {
     transition: var(--transition-base);
 }
 
-/* Hero Section */
-/* Linha 178 (aproximadamente) */
-/* No seu arquivo style.css (por volta da linha 178) */
+
 .hero {
     position: relative;
     color: var(--white);
     padding: calc(90px + 5rem) 0 1rem;
-    margin-bottom: -2rem;
+    margin-bottom: 0; /* <<< MUDE ESTA LINHA PARA ZERO */
     min-height: auto;
     display: flex;
     align-items: center;
     overflow: hidden;
     background: var(--primary-green);
 }
-
-
 
 .hero-background {
     position: absolute;
@@ -348,15 +344,28 @@ body {
 }
 
 .btn-primary {
+    background: #25D366;
+    color: var(--white);
+    border-color: #25D366;
+}
+
+.btn-primary:hover {
+    background: #1da851;
+    color: var(--white);
+    transform: translateY(-2px);
+    border-color: #1da851;
+}
+
+/* Hero buttons override - manter branco */
+.hero .btn-primary {
     background: var(--white);
     color: var(--primary-green);
     border-color: var(--white);
 }
 
-.btn-primary:hover {
+.hero .btn-primary:hover {
     background: transparent;
     color: var(--white);
-    transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -425,8 +434,9 @@ section {
 }
 
 .services .section-header {
-    margin-top: 0.5rem;
-    margin-bottom: 2rem;
+    margin-top: 0;
+    margin-bottom: 1rem; /* Para mobile, o valor é 1rem */
+    padding-top: 2rem;   /* Adicione esta linha para criar o espaço */
 }
 
 .section-header h2 {
@@ -606,12 +616,11 @@ section {
     font-weight: 300;
     line-height: 1.7;
 }
-
-/* Services Section */
 .services {
     background: var(--white);
-    padding-top: 0 !important;
+    padding-top: 3rem !important; /* <<< AJUSTE ESTE VALOR PARA O ESPAÇO DESEJADO */
 }
+
 
 .services-grid {
     display: grid;
@@ -797,17 +806,17 @@ section {
     flex-shrink: 0;
     position: relative;
     z-index: 1;
-    background: var(--white);
-    color: var(--primary-green);
-    border-color: var(--white);
+    background: #25D366;
+    color: var(--white);
+    border-color: #25D366;
     font-size: 1rem;
     padding: 1rem 2rem;
 }
 
 .services-cta-card .btn:hover {
-    background: transparent;
+    background: #1da851;
     color: var(--white);
-    border-color: var(--white);
+    border-color: #1da851;
 }
 
 /* About Section */
