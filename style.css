@@ -356,18 +356,6 @@ body {
     border-color: #1da851;
 }
 
-/* Hero buttons override - manter branco */
-.hero .btn-primary {
-    background: var(--white);
-    color: var(--primary-green);
-    border-color: var(--white);
-}
-
-.hero .btn-primary:hover {
-    background: transparent;
-    color: var(--white);
-}
-
 .btn-secondary {
     background: transparent;
     color: var(--white);
@@ -1249,6 +1237,19 @@ section {
 .form-group textarea {
     resize: vertical;
     min-height: 120px;
+}
+
+/* Contact form button override */
+.contact-form .btn-primary {
+    background: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.contact-form .btn-primary:hover {
+    background: var(--primary-green-dark);
+    color: var(--white);
+    border-color: var(--primary-green-dark);
 }
 
 /* Footer */
