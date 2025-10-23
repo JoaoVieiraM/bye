@@ -357,15 +357,15 @@ body {
 }
 
 .btn-secondary {
-    background: #E85D04;
+    background: var(--secondary-orange);
     color: var(--white);
-    border-color: #E85D04;
+    border-color: var(--secondary-orange);
 }
 
 .btn-secondary:hover {
-    background: #D35400;
+    background: #d9812c;
     color: var(--white);
-    border-color: #D35400;
+    border-color: #d9812c;
     transform: translateY(-2px);
 }
 
