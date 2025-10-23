@@ -357,14 +357,15 @@ body {
 }
 
 .btn-secondary {
-    background: transparent;
+    background: #E85D04;
     color: var(--white);
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: #E85D04;
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--white);
+    background: #D35400;
+    color: var(--white);
+    border-color: #D35400;
     transform: translateY(-2px);
 }
 
@@ -414,10 +415,10 @@ section {
 }
 
 .section-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 4rem;
     max-width: 700px;
-    margin-left: auto;
+    margin-left: 0;
     margin-right: auto;
 }
 
@@ -455,7 +456,7 @@ section {
     padding: 2.5rem 2rem;
     border-radius: 0.75rem;
     box-shadow: 0 2px 15px rgba(13, 59, 46, 0.06);
-    text-align: center;
+    text-align: left;
     transition: all var(--transition-base);
     border: 1px solid rgba(13, 59, 46, 0.08);
 }
@@ -474,7 +475,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
+    margin: 0 0 1.5rem 0;
     padding: 0.5rem;
 }
 
@@ -920,7 +921,7 @@ section {
 }
 
 .clients h2 {
-    text-align: center;
+    text-align: left;
     font-size: 2.5rem;
     font-weight: 600;
     color: var(--primary-green);
@@ -938,7 +939,7 @@ section {
     background: var(--white);
     padding: 2.5rem 2rem;
     border-radius: 0.75rem;
-    text-align: center;
+    text-align: left;
     box-shadow: 0 2px 20px rgba(13, 59, 46, 0.06);
     transition: all var(--transition-base);
     border: 1px solid rgba(13, 59, 46, 0.08);
@@ -970,11 +971,12 @@ section {
 
 /* Testimonials Section */
 .testimonials {
-    text-align: center;
+    text-align: left;
     background: var(--light-gray);
 }
 
 .testimonials h2 {
+    text-align: left;
     font-size: 2.5rem;
     font-weight: 600;
     color: var(--primary-green);
@@ -1355,7 +1357,7 @@ section {
     right: 30px;
     width: 64px;
     height: 64px;
-    background: var(--primary-green);
+    background: #25D366;
     border-radius: 50%;
     display: flex;
     align-items: center;
