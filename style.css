@@ -199,9 +199,9 @@ body {
 .hero {
     position: relative;
     color: var(--white);
-    padding: calc(90px + 5rem) 0 0; /* Mantenha o padding-bottom como 0 */
-    margin-bottom: 0;               /* Adicione esta linha */
-    min-height: 95vh;
+    padding: calc(90px + 5rem) 0 1rem;
+    margin-bottom: -2rem;
+    min-height: auto;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -243,7 +243,7 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-2xl);
     align-items: center;
-    margin-bottom: var(--spacing-2xl);
+    margin-bottom: 0;
 }
 
 .hero-text {
@@ -270,7 +270,8 @@ body {
     padding: 1.5rem 2rem;
     border-radius: 1rem;
     backdrop-filter: blur(10px);
-    margin-top: 3rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
     border: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
     z-index: 1;
@@ -327,7 +328,7 @@ body {
     gap: 1.25rem;
     justify-content: flex-start;
     flex-wrap: wrap;
-    margin-bottom: 4rem;
+    margin-bottom: 0.5rem;
 }
 
 .btn {
@@ -377,6 +378,7 @@ body {
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
+    margin-bottom: 0;
 }
 
 .stat {
@@ -420,6 +422,11 @@ section {
     max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+}
+
+.services .section-header {
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
 }
 
 .section-header h2 {
@@ -525,6 +532,33 @@ section {
     font-weight: bold;
 }
 
+/* Termite Identification Images */
+.termite-identification {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.termite-identification-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(13, 59, 46, 0.1);
+    transition: transform var(--transition-base);
+}
+
+.termite-identification-image:hover {
+    transform: scale(1.02);
+}
+
+.termite-identification-label {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary-green);
+    font-style: italic;
+}
+
 /* Termite CTA */
 .termite-cta {
     text-align: center;
@@ -576,6 +610,7 @@ section {
 /* Services Section */
 .services {
     background: var(--white);
+    padding-top: 0 !important;
 }
 
 .services-grid {
@@ -676,6 +711,103 @@ section {
     height: 6px;
     background: var(--primary-green);
     border-radius: 50%;
+}
+
+/* Services CTA */
+.services-cta {
+    margin-top: 4rem;
+}
+
+.services-cta-card {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+    padding: 3rem 2.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    box-shadow: 0 8px 30px rgba(13, 59, 46, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.services-cta-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.services-cta-icon {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    background: transparent;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    border: none;
+}
+
+.services-cta-icon i {
+    font-size: 4.5rem;
+    color: var(--white);
+}
+
+.services-cta-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.35rem;
+    display: block;
+}
+
+.services-cta-content {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.services-cta-content h3 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.services-cta-content p {
+    font-size: 1rem;
+    color: var(--white);
+    opacity: 0.95;
+    margin: 0;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+.services-cta-card .btn {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    color: var(--primary-green);
+    border-color: var(--white);
+    font-size: 1rem;
+    padding: 1rem 2rem;
+}
+
+.services-cta-card .btn:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
 }
 
 /* About Section */
@@ -1281,8 +1413,17 @@ section {
         padding: 3rem 0;
     }
 
+    .services {
+        padding-top: 0 !important;
+    }
+
+    .services.pt-0 {
+        padding-top: 0 !important;
+    }
+
     .hero {
-        padding: calc(90px + 3rem) 0 3rem;
+        padding: calc(90px + 3rem) 0 0.5rem;
+        margin-bottom: -1.5rem;
         min-height: auto;
     }
 
@@ -1290,7 +1431,12 @@ section {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 2rem;
-        margin-bottom: 2rem;
+        margin-bottom: 0;
+    }
+
+    .hero-proof {
+        margin-top: 0.5rem;
+        margin-bottom: 0;
     }
 
     .hero-text {
@@ -1309,6 +1455,7 @@ section {
     .hero-buttons {
         justify-content: center;
         gap: 1rem;
+        margin-bottom: 0.5rem;
     }
 
     .btn {
@@ -1320,6 +1467,7 @@ section {
     .hero-stats {
         gap: 2rem;
         justify-content: center;
+        margin-bottom: 0;
     }
 
     .stat {
@@ -1348,6 +1496,11 @@ section {
         margin-bottom: 3rem;
     }
 
+    .services .section-header {
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
     .section-header h2 {
         font-size: 2rem;
     }
@@ -1363,6 +1516,10 @@ section {
 
     .termite-card {
         padding: 2rem 1.5rem;
+    }
+
+    .termite-identification-image {
+        height: 180px;
     }
 
     .termite-cta {
@@ -1386,6 +1543,35 @@ section {
 
     .service-card {
         padding: 2rem 1.5rem;
+    }
+
+    .services-cta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .services-cta-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .services-cta-icon img {
+        padding: 0.3rem;
+    }
+
+    .services-cta-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .services-cta-content p {
+        font-size: 0.95rem;
+    }
+
+    .services-cta-card .btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .about-content {
@@ -1484,8 +1670,31 @@ section {
         padding: 2.5rem 0;
     }
 
+    .services {
+        padding-top: 0 !important;
+    }
+
+    .services.pt-0 {
+        padding-top: 0 !important;
+    }
+
+    .services .section-header {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+    }
+
     .hero {
-        padding: calc(90px + 2rem) 0 2rem;
+        padding: calc(90px + 2rem) 0 0.25rem;
+        margin-bottom: -1rem;
+    }
+
+    .hero-content {
+        margin-bottom: 0;
+    }
+
+    .hero-proof {
+        margin-top: 0.25rem;
+        margin-bottom: 0;
     }
 
     .hero-title {
@@ -1496,12 +1705,24 @@ section {
         font-size: 0.95rem;
     }
 
+    .hero-buttons {
+        margin-bottom: 0.25rem;
+    }
+
     .section-header h2 {
         font-size: 1.75rem;
     }
 
     .termite-card {
         padding: 1.75rem 1.25rem;
+    }
+
+    .termite-identification-image {
+        height: 160px;
+    }
+
+    .termite-identification-label {
+        font-size: 0.85rem;
     }
 
     .termite-card h3 {
@@ -1545,6 +1766,31 @@ section {
 
     .service-card h3 {
         font-size: 1.25rem;
+    }
+
+    .services-cta-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .services-cta-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .services-cta-icon i {
+        font-size: 3.5rem;
+    }
+
+    .services-cta-icon img {
+        padding: 0.3rem;
+    }
+
+    .services-cta-content h3 {
+        font-size: 1.35rem;
+    }
+
+    .services-cta-content p {
+        font-size: 0.9rem;
     }
 
     .about-text h2,
