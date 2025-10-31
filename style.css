@@ -107,8 +107,8 @@ body {
 .nav-brand {
     display: flex;
     align-items: center;
-    position: relative; /* Adicione esta linha */
-    z-index: 10;        /* Adicione para garantir que o logo fique na frente */
+    position: relative;
+    z-index: 10;
     flex-shrink: 0;
 }
 
@@ -1441,7 +1441,7 @@ section {
     }
 
     .logo-image {
-        height: 70px;
+        height: 110px;
     }
 
     .nav-center {
@@ -1713,7 +1713,7 @@ section {
 
 @media (max-width: 480px) {
     .logo-image {
-        height: 100px;
+        height: 110px;
     }
 
     section {
