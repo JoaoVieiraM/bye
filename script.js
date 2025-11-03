@@ -334,6 +334,7 @@ function initAnimations() {
 }
 
 // Parallax effect for hero section
+// Parallax effect for hero section
 function initParallaxEffect() {
     const hero = document.querySelector('.hero');
     
@@ -342,12 +343,11 @@ function initParallaxEffect() {
             const scrolled = window.pageYOffset;
             const rate = scrolled * -0.5;
             
-            if (scrolled < hero.offsetHeight) {
-                hero.style.transform = `translateY(${rate}px)`;
-            }
+      
         });
     }
 }
+
 
 // WhatsApp Integration Setup
 function initWhatsAppIntegration() {
