@@ -1206,34 +1206,6 @@ section {
     font-size: 0.9rem;
 }
 
-/* WhatsApp Float Button */
-.whatsapp-float {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 64px;
-    height: 64px;
-    background: var(--primary-green);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(13, 59, 46, 0.3);
-    z-index: 1000;
-    transition: all var(--transition-base);
-    border: 2px solid var(--white);
-}
-
-.whatsapp-float:hover {
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: 0 8px 30px rgba(13, 59, 46, 0.4);
-}
-
-.whatsapp-float i {
-    font-size: 1.75rem;
-    color: var(--white);
-}
 
 
 /* Responsive Design */
@@ -1594,16 +1566,6 @@ section {
         padding: 1.75rem 1.25rem;
     }
 
-    .whatsapp-float {
-        bottom: 20px;
-        right: 20px;
-        width: 56px;
-        height: 56px;
-    }
-
-    .whatsapp-float i {
-        font-size: 1.5rem;
-    }
 
     .container {
         padding: 0 1rem;

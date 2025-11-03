@@ -89,18 +89,12 @@ function initSmoothScrolling() {
 
 // WhatsApp Integration
 function openWhatsApp(customMessage = '') {
-    // Primary WhatsApp number from ByeCupim
-    const phoneNumber = '5511919749856'; // (11) 91974-9856
-    
-    // Default message based on context
-    let message = customMessage || getContextualMessage();
-    
-    // Create WhatsApp URL
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    
+    // New TinTim tracking link
+    const whatsappURL = 'https://tintim.link/whatsapp/1a2d57cd-a84e-4f3c-b67a-16a1f901023f/e171ea9f-d296-4f42-9a81-26db0352d302';
+
     // Track WhatsApp click (optional analytics)
     trackEvent('WhatsApp', 'Click', 'Contact Button');
-    
+
     // Open WhatsApp
     window.open(whatsappURL, '_blank');
 }
