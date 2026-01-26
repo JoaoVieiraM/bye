@@ -1,4 +1,4 @@
-ByeCupim – Tel.: 11 99234-0565 / 3136 0084 – Sistema de controle permanente de Cupins
+Protect Insect – Tel.: 11 99234-0565 / 3136 0084 – Sistema de controle permanente de Cupins
 
 Ir para o conteúdo
 
@@ -30,7 +30,7 @@ Nossa equipe está a disposição para atender, seja na sua casa, escritório ou
 
 Google Meu Negócio
 
-Há mais de 25 anos a ByeCupim desenvolve tecnologias e soluções inteligentes e eficazes no combate a cupins subterrâneos (de solo) ou "cupins de concreto".
+Há mais de 18 anos a Protect Insect desenvolve tecnologias e soluções inteligentes e eficazes no combate a cupins subterrâneos (de solo) ou "cupins de concreto".
 
 AHKITUDO
 
@@ -64,7 +64,7 @@ Menu
 Empresa
 
 •
-Sistema ByeCupim
+Sistema Protect Insect
 
 •
 Métodos utilizados
@@ -90,11 +90,11 @@ Método Preventivo
 Método Curativo Convencional
 
 •
-Sistema ByeCupim
+Sistema Protect Insect
 
-Sobre a ByeCupim
+Sobre a Protect Insect
 
-Há mais de 20 anos a ByeCupim desenvolve tecnologias e soluções inteligentes e eficazes no combate a cupins subterrâneos (de solo) ou "cupins de concreto".
+Há mais de 18 anos a Protect Insect desenvolve tecnologias e soluções inteligentes e eficazes no combate a cupins subterrâneos (de solo) ou "cupins de concreto".
 
 Contato
 
@@ -117,8 +117,8 @@ Tel.: (11) 3277 1288
 WhatsApp: (11) 91974-9856
 
 •
-contato@byecupim.com.br
+contato@protectinsect.com.br
 
-Copyright © 2025 ByeCupim
+Copyright © 2025 Protect Insect
 
-Powered by ByeCupim
+Powered by Protect Insect

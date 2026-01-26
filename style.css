@@ -83,13 +83,6 @@ body {
     right: 0;
     z-index: 1000;
     border-bottom: 1px solid rgba(13, 59, 46, 0.05);
-    transition: opacity var(--transition-base), transform var(--transition-base);
-}
-
-.header.scrolled {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-10px);
 }
 
 .navbar {
@@ -100,44 +93,18 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 2rem;
 }
 
-/* No arquivo style.css (por volta da linha 101) */
 .nav-brand {
     display: flex;
     align-items: center;
-    position: relative;
-    z-index: 10;
-    flex-shrink: 0;
 }
-
 
 .logo-image {
-    height: 130px;
+    height: 180px;
     width: auto;
     transition: transform var(--transition-base);
-}
-
-.nav-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    position: absolute;
-    left: 35%;
-    transform: translateX(-50%);
-}
-
-.cupim-header-image {
-    height: 80px;
-    width: auto;
-    object-fit: contain;
-    transition: transform var(--transition-base);
-}
-
-.cupim-header-image:hover {
-    transform: scale(1.05);
+    margin: -30px 0;
 }
 
 .logo-image:hover {
@@ -216,13 +183,12 @@ body {
     transition: var(--transition-base);
 }
 
-
+/* Hero Section */
 .hero {
     position: relative;
     color: var(--white);
-    padding: calc(90px + 5rem) 0 1rem;
-    margin-bottom: 0; /* <<< MUDE ESTA LINHA PARA ZERO */
-    min-height: auto;
+    padding: calc(90px + 5rem) 0 2rem;
+    min-height: 95vh;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -262,7 +228,7 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-2xl);
     align-items: center;
-    margin-bottom: 0;
+    margin-bottom: var(--spacing-2xl);
 }
 
 .hero-text {
@@ -289,8 +255,7 @@ body {
     padding: 1.5rem 2rem;
     border-radius: 1rem;
     backdrop-filter: blur(10px);
-    margin-top: 0.5rem;
-    margin-bottom: 0;
+    margin-top: 3rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
     z-index: 1;
@@ -347,7 +312,7 @@ body {
     gap: 1.25rem;
     justify-content: flex-start;
     flex-wrap: wrap;
-    margin-bottom: 0.5rem;
+    margin-bottom: 4rem;
 }
 
 .btn {
@@ -367,28 +332,26 @@ body {
 }
 
 .btn-primary {
-    background: #25D366;
-    color: var(--white);
-    border-color: #25D366;
+    background: var(--white);
+    color: var(--primary-green);
+    border-color: var(--white);
 }
 
 .btn-primary:hover {
-    background: #1da851;
+    background: transparent;
     color: var(--white);
     transform: translateY(-2px);
-    border-color: #1da851;
 }
 
 .btn-secondary {
-    background: var(--secondary-orange);
+    background: transparent;
     color: var(--white);
-    border-color: var(--secondary-orange);
+    border-color: rgba(255, 255, 255, 0.4);
 }
 
 .btn-secondary:hover {
-    background: #d9812c;
-    color: var(--white);
-    border-color: #d9812c;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--white);
     transform: translateY(-2px);
 }
 
@@ -399,7 +362,6 @@ body {
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
-    margin-bottom: 0;
 }
 
 .stat {
@@ -438,17 +400,11 @@ section {
 }
 
 .section-header {
-    text-align: left;
+    text-align: center;
     margin-bottom: 4rem;
     max-width: 700px;
-    margin-left: 0;
+    margin-left: auto;
     margin-right: auto;
-}
-
-.services .section-header {
-    margin-top: 0;
-    margin-bottom: 1rem; /* Para mobile, o valor é 1rem */
-    padding-top: 2rem;   /* Adicione esta linha para criar o espaço */
 }
 
 .section-header h2 {
@@ -479,7 +435,7 @@ section {
     padding: 2.5rem 2rem;
     border-radius: 0.75rem;
     box-shadow: 0 2px 15px rgba(13, 59, 46, 0.06);
-    text-align: left;
+    text-align: center;
     transition: all var(--transition-base);
     border: 1px solid rgba(13, 59, 46, 0.08);
 }
@@ -498,19 +454,12 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 0 1.5rem 0;
-    padding: 0.5rem;
+    margin: 0 auto 1.5rem;
 }
 
 .termite-icon i {
     font-size: 1.75rem;
     color: var(--white);
-}
-
-.termite-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
 }
 
 .termite-card h3 {
@@ -554,54 +503,12 @@ section {
     font-weight: bold;
 }
 
-/* Termite Identification Images */
-.termite-identification {
-    margin-top: 1.5rem;
-    text-align: center;
-}
-
-.termite-identification-image {
-    width: 100%;
-    height: 200px;
+.termite-card img {
+    width: 120px;
+    height: 80px;
     object-fit: cover;
     border-radius: 0.5rem;
-    border: 1px solid rgba(13, 59, 46, 0.1);
-    transition: transform var(--transition-base);
-}
-
-.termite-identification-image:hover {
-    transform: scale(1.02);
-}
-
-.termite-identification-label {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--primary-green);
-    font-style: italic;
-}
-
-/* Termite CTA */
-.termite-cta {
-    text-align: center;
-    margin: 4rem auto;
-    padding: 3rem 2rem;
-    background: linear-gradient(135deg, var(--primary-green-light) 0%, var(--primary-green) 100%);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-}
-
-.termite-cta-text {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.01em;
-}
-
-.termite-cta .btn {
-    font-size: 1.1rem;
-    padding: 1rem 2.5rem;
+    margin-bottom: 1rem;
 }
 
 /* Section Divider */
@@ -628,11 +535,11 @@ section {
     font-weight: 300;
     line-height: 1.7;
 }
+
+/* Services Section */
 .services {
     background: var(--white);
-    padding-top: 3rem !important; /* <<< AJUSTE ESTE VALOR PARA O ESPAÇO DESEJADO */
 }
-
 
 .services-grid {
     display: grid;
@@ -732,103 +639,6 @@ section {
     height: 6px;
     background: var(--primary-green);
     border-radius: 50%;
-}
-
-/* Services CTA */
-.services-cta {
-    margin-top: 4rem;
-}
-
-.services-cta-card {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
-    padding: 3rem 2.5rem;
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    box-shadow: 0 8px 30px rgba(13, 59, 46, 0.2);
-    position: relative;
-    overflow: hidden;
-}
-
-.services-cta-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 300px;
-    height: 300px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 50%;
-    z-index: 0;
-}
-
-.services-cta-icon {
-    flex-shrink: 0;
-    width: 120px;
-    height: 120px;
-    background: transparent;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    border: none;
-}
-
-.services-cta-icon i {
-    font-size: 4.5rem;
-    color: var(--white);
-}
-
-.services-cta-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 0.35rem;
-    display: block;
-}
-
-.services-cta-content {
-    flex: 1;
-    position: relative;
-    z-index: 1;
-}
-
-.services-cta-content h3 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-}
-
-.services-cta-content p {
-    font-size: 1rem;
-    color: var(--white);
-    opacity: 0.95;
-    margin: 0;
-    line-height: 1.6;
-    font-weight: 300;
-}
-
-.services-cta-card .btn {
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-    background: #25D366;
-    color: var(--white);
-    border-color: #25D366;
-    font-size: 1rem;
-    padding: 1rem 2rem;
-}
-
-.services-cta-card .btn:hover {
-    background: #1da851;
-    color: var(--white);
-    border-color: #1da851;
 }
 
 /* About Section */
@@ -944,7 +754,7 @@ section {
 }
 
 .clients h2 {
-    text-align: left;
+    text-align: center;
     font-size: 2.5rem;
     font-weight: 600;
     color: var(--primary-green);
@@ -962,7 +772,7 @@ section {
     background: var(--white);
     padding: 2.5rem 2rem;
     border-radius: 0.75rem;
-    text-align: left;
+    text-align: center;
     box-shadow: 0 2px 20px rgba(13, 59, 46, 0.06);
     transition: all var(--transition-base);
     border: 1px solid rgba(13, 59, 46, 0.08);
@@ -994,12 +804,11 @@ section {
 
 /* Testimonials Section */
 .testimonials {
-    text-align: left;
+    text-align: center;
     background: var(--light-gray);
 }
 
 .testimonials h2 {
-    text-align: left;
     font-size: 2.5rem;
     font-weight: 600;
     color: var(--primary-green);
@@ -1019,15 +828,12 @@ section {
 .testimonials-wrapper {
     display: flex;
     transition: transform 0.5s ease-in-out;
-    gap: 2rem;
 }
 
 .testimonials-carousel .testimonial-card {
     min-width: 100%;
-    width: 100%;
     flex-shrink: 0;
     margin: 0;
-    box-sizing: border-box;
 }
 
 .testimonial-card {
@@ -1202,22 +1008,6 @@ section {
     color: var(--primary-green);
 }
 
-.btn-phone {
-    background: var(--primary-green);
-    color: var(--white);
-    padding: 0.65rem 1.5rem;
-    border-radius: 2rem;
-    margin-top: 0.75rem;
-    border: 1px solid var(--primary-green);
-    transition: all var(--transition-base);
-    text-decoration: none;
-}
-
-.btn-phone:hover {
-    background: transparent;
-    color: var(--primary-green);
-}
-
 .contact-form {
     background: var(--light-gray);
     padding: 3rem 2.5rem;
@@ -1264,19 +1054,6 @@ section {
     min-height: 120px;
 }
 
-/* Contact form button override */
-.contact-form .btn-primary {
-    background: var(--primary-green);
-    color: var(--white);
-    border-color: var(--primary-green);
-}
-
-.contact-form .btn-primary:hover {
-    background: var(--primary-green-dark);
-    color: var(--white);
-    border-color: var(--primary-green-dark);
-}
-
 /* Footer */
 .footer {
     background: var(--primary-green-dark);
@@ -1289,12 +1066,6 @@ section {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 3rem;
     margin-bottom: 3rem;
-}
-
-.footer-logo {
-    height: 80px;
-    width: auto;
-    margin-bottom: 1rem;
 }
 
 .footer-section h3,
@@ -1373,15 +1144,40 @@ section {
     font-size: 0.9rem;
 }
 
+/* WhatsApp Float Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 64px;
+    height: 64px;
+    background: var(--primary-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(13, 59, 46, 0.3);
+    z-index: 1000;
+    transition: all var(--transition-base);
+    border: 2px solid var(--white);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(13, 59, 46, 0.4);
+}
+
+.whatsapp-float i {
+    font-size: 1.75rem;
+    color: var(--white);
+}
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
     .hamburger {
         display: flex;
-    }
-
-    .navbar {
-        padding: 0.5rem 0;
     }
 
     .nav-menu {
@@ -1412,39 +1208,16 @@ section {
     }
 
     .logo-image {
-        height: 110px;
-    }
-
-    .nav-center {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        flex: 0;
-    }
-
-    .cupim-header-image {
-        height: 50px;
-    }
-
-    .navbar .container {
-        position: relative;
+        height: 150px;
+        margin: -25px 0;
     }
 
     section {
         padding: 3rem 0;
     }
 
-    .services {
-        padding-top: 0 !important;
-    }
-
-    .services.pt-0 {
-        padding-top: 0 !important;
-    }
-
     .hero {
-        padding: calc(90px + 3rem) 0 0.5rem;
-        margin-bottom: -1.5rem;
+        padding: calc(90px + 3rem) 0 3rem;
         min-height: auto;
     }
 
@@ -1452,12 +1225,7 @@ section {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 2rem;
-        margin-bottom: 0;
-    }
-
-    .hero-proof {
-        margin-top: 0.5rem;
-        margin-bottom: 0;
+        margin-bottom: 2rem;
     }
 
     .hero-text {
@@ -1476,7 +1244,6 @@ section {
     .hero-buttons {
         justify-content: center;
         gap: 1rem;
-        margin-bottom: 0.5rem;
     }
 
     .btn {
@@ -1488,7 +1255,6 @@ section {
     .hero-stats {
         gap: 2rem;
         justify-content: center;
-        margin-bottom: 0;
     }
 
     .stat {
@@ -1517,17 +1283,26 @@ section {
         margin-bottom: 3rem;
     }
 
-    .services .section-header {
-        margin-top: 0;
-        margin-bottom: 1rem;
-    }
-
     .section-header h2 {
         font-size: 2rem;
     }
 
     .section-header p {
         font-size: 1rem;
+    }
+
+    .whatsapp-cta-card .cta-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .whatsapp-cta-card .cta-icon {
+        font-size: 2.5rem;
+    }
+
+    .btn-whatsapp-cta {
+        width: 100%;
+        justify-content: center;
     }
 
     .termite-types-grid {
@@ -1539,22 +1314,9 @@ section {
         padding: 2rem 1.5rem;
     }
 
-    .termite-identification-image {
-        height: 180px;
-    }
-
-    .termite-cta {
-        margin: 3rem auto;
-        padding: 2rem 1.5rem;
-    }
-
-    .termite-cta-text {
-        font-size: 1.25rem;
-    }
-
-    .termite-cta .btn {
-        font-size: 1rem;
-        padding: 0.875rem 2rem;
+    .termite-card img {
+        width: 100px;
+        height: 70px;
     }
 
     .services-grid {
@@ -1564,35 +1326,6 @@ section {
 
     .service-card {
         padding: 2rem 1.5rem;
-    }
-
-    .services-cta-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 2.5rem 1.5rem;
-        gap: 1.5rem;
-    }
-
-    .services-cta-icon {
-        width: 100px;
-        height: 100px;
-    }
-
-    .services-cta-icon img {
-        padding: 0.3rem;
-    }
-
-    .services-cta-content h3 {
-        font-size: 1.5rem;
-    }
-
-    .services-cta-content p {
-        font-size: 0.95rem;
-    }
-
-    .services-cta-card .btn {
-        width: 100%;
-        justify-content: center;
     }
 
     .about-content {
@@ -1632,30 +1365,12 @@ section {
     }
 
     .testimonials-carousel {
-        padding: 0 3rem;
-        max-width: 100%;
-    }
-
-    .testimonials-wrapper {
-        width: 100%;
-    }
-
-    .testimonials-carousel .testimonial-card {
-        width: 100%;
-        min-width: 100%;
+        padding: 0 2.5rem;
     }
 
     .carousel-btn {
         width: 40px;
         height: 40px;
-    }
-
-    .carousel-btn-prev {
-        left: 0.5rem;
-    }
-
-    .carousel-btn-next {
-        right: 0.5rem;
     }
 
     .contact-content {
@@ -1684,38 +1399,16 @@ section {
 
 @media (max-width: 480px) {
     .logo-image {
-        height: 110px;
+        height: 130px;
+        margin: -20px 0;
     }
 
     section {
         padding: 2.5rem 0;
     }
 
-    .services {
-        padding-top: 0 !important;
-    }
-
-    .services.pt-0 {
-        padding-top: 0 !important;
-    }
-
-    .services .section-header {
-        margin-top: 0;
-        margin-bottom: 0.5rem;
-    }
-
     .hero {
-        padding: calc(90px + 2rem) 0 0.25rem;
-        margin-bottom: -1rem;
-    }
-
-    .hero-content {
-        margin-bottom: 0;
-    }
-
-    .hero-proof {
-        margin-top: 0.25rem;
-        margin-bottom: 0;
+        padding: calc(90px + 2rem) 0 2rem;
     }
 
     .hero-title {
@@ -1726,10 +1419,6 @@ section {
         font-size: 0.95rem;
     }
 
-    .hero-buttons {
-        margin-bottom: 0.25rem;
-    }
-
     .section-header h2 {
         font-size: 1.75rem;
     }
@@ -1738,30 +1427,8 @@ section {
         padding: 1.75rem 1.25rem;
     }
 
-    .termite-identification-image {
-        height: 160px;
-    }
-
-    .termite-identification-label {
-        font-size: 0.85rem;
-    }
-
     .termite-card h3 {
         font-size: 1.25rem;
-    }
-
-    .termite-cta {
-        margin: 2rem auto;
-        padding: 1.5rem 1rem;
-    }
-
-    .termite-cta-text {
-        font-size: 1.1rem;
-    }
-
-    .termite-cta .btn {
-        font-size: 0.95rem;
-        padding: 0.75rem 1.5rem;
     }
 
     .termite-icon {
@@ -1771,6 +1438,11 @@ section {
 
     .termite-icon i {
         font-size: 1.5rem;
+    }
+
+    .termite-card img {
+        width: 80px;
+        height: 55px;
     }
 
     .stat-number {
@@ -1789,31 +1461,6 @@ section {
         font-size: 1.25rem;
     }
 
-    .services-cta-card {
-        padding: 2rem 1.25rem;
-    }
-
-    .services-cta-icon {
-        width: 90px;
-        height: 90px;
-    }
-
-    .services-cta-icon i {
-        font-size: 3.5rem;
-    }
-
-    .services-cta-icon img {
-        padding: 0.3rem;
-    }
-
-    .services-cta-content h3 {
-        font-size: 1.35rem;
-    }
-
-    .services-cta-content p {
-        font-size: 0.9rem;
-    }
-
     .about-text h2,
     .clients h2,
     .testimonials h2,
@@ -1830,17 +1477,7 @@ section {
     }
 
     .testimonials-carousel {
-        padding: 0 2.5rem;
-        max-width: 100%;
-    }
-
-    .testimonials-wrapper {
-        width: 100%;
-    }
-
-    .testimonials-carousel .testimonial-card {
-        width: 100%;
-        min-width: 100%;
+        padding: 0 2rem;
     }
 
     .carousel-btn {
@@ -1849,18 +1486,20 @@ section {
         font-size: 0.875rem;
     }
 
-    .carousel-btn-prev {
-        left: 0.25rem;
-    }
-
-    .carousel-btn-next {
-        right: 0.25rem;
-    }
-
     .contact-form {
         padding: 1.75rem 1.25rem;
     }
 
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .whatsapp-float i {
+        font-size: 1.5rem;
+    }
 
     .container {
         padding: 0 1rem;
@@ -1884,7 +1523,6 @@ section {
 /* Remove o padding superior */
 .pt-0 {
     padding-top: 0 !important;
-    margin-top: 0 !important;
 }
 
 /* Remove o padding inferior */
@@ -1895,4 +1533,87 @@ section {
 /* Adiciona um padding superior menor (opcional) */
 .pt-small {
     padding-top: 1.5rem !important;
+}
+
+/* Card CTA Button */
+.btn-card-cta {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 0.65rem 1.25rem;
+    border-radius: 2rem;
+    margin-top: 1rem;
+    border: 1px solid var(--primary-green);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.btn-card-cta:hover {
+    background: transparent;
+    color: var(--primary-green);
+}
+
+/* WhatsApp CTA Card */
+.whatsapp-cta-card {
+    background: var(--primary-green);
+    border-radius: 0.75rem;
+    padding: 2rem 2.5rem;
+    margin: 3rem 0 4rem;
+    box-shadow: 0 4px 20px rgba(13, 59, 46, 0.15);
+}
+
+.whatsapp-cta-card .cta-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.whatsapp-cta-card .cta-icon {
+    font-size: 3rem;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.whatsapp-cta-card .cta-text {
+    flex: 1;
+}
+
+.whatsapp-cta-card .cta-text h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.whatsapp-cta-card .cta-text p {
+    color: var(--white);
+    opacity: 0.85;
+    font-weight: 300;
+    margin: 0;
+}
+
+.btn-whatsapp-cta {
+    background: var(--white);
+    color: var(--primary-green);
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    border: 1px solid var(--white);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-whatsapp-cta:hover {
+    background: transparent;
+    color: var(--white);
+    transform: translateY(-2px);
 }

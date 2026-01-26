@@ -1,4 +1,4 @@
-// ByeCupim Website JavaScript
+// Protect Insect Website JavaScript
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all components
     initMobileMenu();
@@ -7,31 +7,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initAnimations();
     initWhatsAppIntegration();
     initTestimonialsCarousel();
-    initHeaderScroll();
 
-    console.log('ByeCupim website loaded successfully!');
+    console.log('Protect Insect website loaded successfully!');
 });
-
-// Header Scroll - Hide header when scrolling down
-function initHeaderScroll() {
-    const header = document.querySelector('.header');
-    let lastScrollTop = 0;
-    const scrollThreshold = 50; // Pixels to scroll before hiding header
-
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-        if (scrollTop > scrollThreshold) {
-            // User has scrolled down more than threshold
-            header.classList.add('scrolled');
-        } else {
-            // User is at the top of the page
-            header.classList.remove('scrolled');
-        }
-
-        lastScrollTop = scrollTop;
-    });
-}
 
 // Mobile Menu Toggle
 function initMobileMenu() {
@@ -89,12 +67,18 @@ function initSmoothScrolling() {
 
 // WhatsApp Integration
 function openWhatsApp(customMessage = '') {
-    // New TinTim tracking link
-    const whatsappURL = 'https://tintim.link/whatsapp/1a2d57cd-a84e-4f3c-b67a-16a1f901023f/e171ea9f-d296-4f42-9a81-26db0352d302';
-
+    // Primary WhatsApp number from Protect Insect
+    const phoneNumber = '5511919749856'; // (11) 91974-9856
+    
+    // Default message based on context
+    let message = customMessage || getContextualMessage();
+    
+    // Create WhatsApp URL
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    
     // Track WhatsApp click (optional analytics)
     trackEvent('WhatsApp', 'Click', 'Contact Button');
-
+    
     // Open WhatsApp
     window.open(whatsappURL, '_blank');
 }
@@ -103,13 +87,13 @@ function openWhatsApp(customMessage = '') {
 function getContextualMessage() {
     const currentSection = getCurrentSection();
     const messages = {
-        'home': 'Olá! Visitei o site da ByeCupim e gostaria de saber mais sobre o controle de cupins.',
-        'services': 'Olá! Tenho interesse nos serviços da ByeCupim. Gostaria de mais informações.',
-        'about': 'Olá! Vi que vocês têm mais de 25 anos de experiência. Gostaria de um orçamento.',
+        'home': 'Olá! Visitei o site da Protect Insect e gostaria de saber mais sobre o controle de cupins.',
+        'services': 'Olá! Tenho interesse nos serviços da Protect Insect. Gostaria de mais informações.',
+        'about': 'Olá! Vi que vocês têm mais de 18 anos de experiência. Gostaria de um orçamento.',
         'contact': 'Olá! Gostaria de solicitar um orçamento para controle de cupins.',
-        'default': 'Olá! Visitei o site da ByeCupim e gostaria de mais informações sobre controle de cupins.'
+        'default': 'Olá! Visitei o site da Protect Insect e gostaria de mais informações sobre controle de cupins.'
     };
-    
+
     return messages[currentSection] || messages['default'];
 }
 
@@ -235,20 +219,20 @@ function clearFormErrors() {
 
 // Create WhatsApp message from form data
 function createWhatsAppMessage(name, phone, email, message) {
-    let whatsappMessage = `🏠 *Solicitação de Orçamento - ByeCupim*\n\n`;
+    let whatsappMessage = `🏠 *Solicitação de Orçamento - Protect Insect*\n\n`;
     whatsappMessage += `👤 *Nome:* ${name}\n`;
     whatsappMessage += `📱 *Telefone:* ${phone}\n`;
-    
+
     if (email) {
         whatsappMessage += `📧 *E-mail:* ${email}\n`;
     }
-    
+
     if (message) {
         whatsappMessage += `💬 *Mensagem:*\n${message}\n`;
     }
-    
-    whatsappMessage += `\n✅ Solicitação enviada através do site da ByeCupim`;
-    
+
+    whatsappMessage += `\n✅ Solicitação enviada através do site da Protect Insect`;
+
     return whatsappMessage;
 }
 
@@ -334,7 +318,6 @@ function initAnimations() {
 }
 
 // Parallax effect for hero section
-// Parallax effect for hero section
 function initParallaxEffect() {
     const hero = document.querySelector('.hero');
     
@@ -343,11 +326,12 @@ function initParallaxEffect() {
             const scrolled = window.pageYOffset;
             const rate = scrolled * -0.5;
             
-      
+            if (scrolled < hero.offsetHeight) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
         });
     }
 }
-
 
 // WhatsApp Integration Setup
 function initWhatsAppIntegration() {
@@ -480,8 +464,8 @@ document.addEventListener('visibilitychange', function() {
 
 // Error handling
 window.addEventListener('error', function(e) {
-    console.error('ByeCupim Website Error:', e.error);
-    
+    console.error('Protect Insect Website Error:', e.error);
+
     // Track errors (optional)
     trackEvent('Error', 'JavaScript Error', e.error.message);
 });
@@ -565,16 +549,9 @@ function updateCarousel() {
 
     if (!wrapper) return;
 
-    // Get the first card to calculate dimensions
-    const firstCard = wrapper.querySelector('.testimonial-card');
-    if (!firstCard) return;
-
-    // Calculate the offset including the gap (2rem = 32px)
-    const cardWidth = firstCard.offsetWidth;
-    const gapSize = 32; // 2rem in pixels (assuming 1rem = 16px)
-    const totalOffset = (cardWidth + gapSize) * currentTestimonialIndex;
-
-    wrapper.style.transform = `translateX(-${totalOffset}px)`;
+    // Move carousel
+    const offset = -currentTestimonialIndex * 100;
+    wrapper.style.transform = `translateX(${offset}%)`;
 
     // Update indicators
     indicators.forEach((indicator, index) => {
